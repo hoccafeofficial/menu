@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOC Cafe sample menu</title>
+<meta name="claude:search" content="Sample mobile menu for HOC Cafe showing Maggi, garlic bread and burgers with veg and non-veg marks. A demo of a QR cafe menu, not the official menu.">
+<style>
+:root{--bg:#fff4d6;--ink:#2a1238;--mute:#66506f;--band:#c4135f;--on:#ffe14d;--line:#f2b84b;--card:#fffdf7;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 20Q20 0 40 20T80 20' fill='none' stroke='%23ff7a1a' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E");--veg:#16803c;--non:#a3361f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#24102f;--ink:#fff3fb;--mute:#d4b9da;--band:#b01257;--line:#6b3a72;--card:#32193f;--veg:#4cc474;--non:#f08468;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#24102f;--ink:#fff3fb;--mute:#d4b9da;--band:#b01257;--line:#6b3a72;--card:#32193f;--veg:#4cc474;--non:#f08468;color-scheme:dark}
+body{margin:0;background:var(--bg) var(--wave);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:var(--wave),linear-gradient(120deg,var(--band),#6a1b9a);color:var(--on);padding:28px 20px}
+h1{margin:0;font:700 2.6rem/1 Georgia,serif}
+header p{margin:8px 0 0;color:#fff}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);display:flex;gap:20px;padding:12px 20px;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);font-weight:600}
+main{max-width:560px;margin:auto;padding:0 20px 32px}
+h2{display:table;background:var(--band);color:var(--on);border-radius:24px;padding:4px 18px;font:700 1.4rem Georgia,serif;margin:28px 0 10px;scroll-margin-top:56px}
+ul{list-style:none;margin:0;padding:0 14px;background:var(--card);border:2px solid var(--line);border-radius:16px}
+ul li:last-child{border:0}
+li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+i{width:10px;height:10px;margin-top:5px;border:2px solid var(--veg);background:radial-gradient(var(--veg) 45%,transparent 50%)}
+i.n{border-color:var(--non);background:radial-gradient(var(--non) 45%,transparent 50%)}
+small{display:block;color:var(--mute)}
+em{font-style:normal;font-size:.75rem;color:var(--mute)}
+b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}header{animation:drift 6s linear infinite}@keyframes drift{to{background-position:80px 0,0 0}}h1{animation:pop .7s ease-out both}h2,ul{animation:rise .6s ease-out both}@keyframes pop{from{opacity:0;transform:scale(.85)}}@keyframes rise{from{opacity:0;transform:translateY(20px)}}em{display:inline-block;animation:glow 1.8s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.1)}}}
+.slide{opacity:0;transform:translateX(-60px);transition:opacity .5s,transform .5s ease-out}
+.slide:nth-child(even){transform:translateX(60px)}
+.slide.in{opacity:1;transform:none}
+main{overflow-x:clip}
+li{cursor:pointer}
+li small{max-height:0;overflow:hidden;visibility:hidden}
+li.open small{max-height:12em;visibility:visible}
+@media (prefers-reduced-motion:no-preference){li small{transition:max-height .4s ease,visibility .4s}}
+li small span{display:block}
+li small span::before{content:"• ";color:var(--band);font-weight:700}
+@media (prefers-reduced-motion:no-preference){li small span{opacity:0;transform:translateY(-14px);transition:opacity .2s,transform .2s}li.open small span{opacity:1;transform:none;transition:opacity .35s var(--d),transform .35s var(--d)}}
+</style>
+</head>
+<body>
+<header><h1>HOC Cafe</h1><p>Sample menu for demo only. Prices to be confirmed by the cafe. Tap an item to see what's in it.</p></header>
+<nav><a href="#maggi">Maggi</a><a href="#bread">Garlic bread</a><a href="#burger">Burgers</a></nav>
+<main></main>
+<script>
+// [name, description, price or null, nonVeg, tag]
+const menu=[
+["maggi","Maggi",[
+["Classic Maggi","Instant masala maggi with onion and capsicum",99],
+["Masala Maggi","A classic favourite with a masala twist",129],
+["Cheese Maggi","Creamy, cheesy noodles with rich flavours",149,0,"Best seller"]]],
+["bread","Garlic bread",[
+["Garlic Heritage","Garlic bread topped with garlic butter & mixed herbs",99],
+["Cheese-Kissed Garlic","Cheesy garlic bread, baked to golden perfection",129],
+["Exotic Veg Garlic","Loaded with exotic veggies & aromatic herbs",159],
+["Paneer Tikka Garlic","Smoky paneer tikka on buttery garlic bread",199,0,"Best seller"],
+["Classic Chicken Garlic","Juicy chicken on buttery garlic bread",189,1],
+["Chicken Garlic","Choose Tikka, BBQ or Peri-Peri",199,1]]],
+["burger","Burgers",[
+["Aloo Tikki","Crispy aloo tikki with fresh veggies & sauce"],
+["Fresh Veggies","Fresh veggies, lettuce & creamy sauce"],
+["Veg Makhani","Crispy veg patty with rich makhani sauce"],
+["Veg Mexican","Crispy veg patty with spicy Mexican flavours"],
+["Veg Supreme","Crispy veg patty with fresh veggies",null,0,"Best seller"],
+["Maharaja","Double veg patties with signature sauce"],
+["Classic Chicken","Juicy chicken patty with fresh veggies",null,1],
+["Italian Chicken","Juicy chicken with Italian herbs & cheese",null,1,"Best seller"],
+["Chicken Zinger","Crispy chicken fillet with fresh veggies",null,1],
+["Spicy Mexican","Crispy chicken with spicy Mexican sauce",null,1,"Best seller"],
+["Smoky Treat","Grilled chicken breast with smoky BBQ",null,1],
+["Smash Burger","Smashed chicken breast, signature sauce",null,1,"Chef’s special"]]]];
+document.querySelector("main").innerHTML=menu.map(([id,title,items])=>
+`<h2 id="${id}">${title}</h2><ul>`+items.map(([n,d,p,non,tag])=>
+`<li><i class="${non?"n":""}" role="img" aria-label="${non?"Non-veg":"Veg"}"></i><div><strong>${n}</strong> ${tag?`<em>${tag}</em>`:""}<small>${d}</small></div><b>${p?"₹"+p:"Ask"}</b></li>`).join("")+"</ul>").join("")+"<p>Extra cheese ₹30</p>";
+if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.unobserve(e.target)}}));
+ document.querySelectorAll("li").forEach(li=>{li.classList.add("slide");seen.observe(li)});
+}
+document.querySelectorAll("li").forEach(li=>{
+ li.tabIndex=0;li.setAttribute("aria-expanded","false");
+ const tap=()=>li.setAttribute("aria-expanded",li.classList.toggle("open"));
+ li.onclick=tap;
+ li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap()}};
+});
+document.querySelectorAll("li small").forEach(s=>{
+ const parts=s.textContent.split(/(?<=,)|(?= with | & | and | on )/);
+ s.textContent="";
+ parts.forEach((t,i)=>{const x=document.createElement("span");x.textContent=t.replace(/^[ ,]*((with|and|on|&) )?/,"").replace(/,$/,"").replace(/^./,c=>c.toUpperCase());x.style.setProperty("--d",i*.25+"s");s.append(x)});
+});
+</script>
+</body>
+</html>
